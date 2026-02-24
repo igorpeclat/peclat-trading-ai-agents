@@ -96,7 +96,10 @@ class ModelFactory:
                     try:
                         cprint(f"  ├─ Creating model instance...", "cyan")
                         cprint(f"  ├─ Default model name: {self.DEFAULT_MODELS[model_type]}", "cyan")
-                        model_instance = model_class(api_key)
+                        model_instance = model_class(
+                            api_key,
+                            model_name=self.DEFAULT_MODELS[model_type]
+                        )
                         cprint(f"  ├─ Model instance created", "green")
                         
                         # Test if instance is properly initialized
