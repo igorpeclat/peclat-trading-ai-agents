@@ -21,6 +21,8 @@ class BookAgent:
         """Initialize the book agent with Gemini 2.0 Flash model"""
         cprint("🌙 Moon Dev's Book Agent Initializing...", "cyan")
         self.model = model_factory.get_model("gemini", "gemini-2.0-flash")
+        if self.model is None:
+            cprint("❌ Gemini model is unavailable. Enable Gemini in model_factory or configure GEMINI_KEY.", "red")
         cprint(f"📚 Loading knowledge base from: {KNOWLEDGE_BASE_FOLDER}", "cyan")
         self.knowledge_base = self._load_knowledge_base()
         
@@ -51,6 +53,8 @@ class BookAgent:
         """Ask a question about the knowledge base"""
         if not self.knowledge_base:
             return "❌ Error: Knowledge base is empty!"
+        if self.model is None:
+            return "❌ Error: Gemini model is unavailable. Enable Gemini in model_factory or configure GEMINI_KEY."
             
         cprint(f"🤔 Processing question: {question}", "cyan")
         
